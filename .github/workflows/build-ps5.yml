@@ -16,6 +16,8 @@ jobs:
 
       - name: Passthrough tests (decisions, and the packer against ffmpeg's spdif muxer)
         run: |
+          # man-db's index rebuild after each package was most of this step's 16 minutes.
+          sudo rm -f /var/lib/man-db/auto-update
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends clang-18 pkg-config ffmpeg \
             libavformat-dev libavcodec-dev libavutil-dev
