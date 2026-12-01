@@ -1,6 +1,11 @@
 /*
  * HDMI passthrough decisions (see passthrough.h).
  *
+ * Source: copied from VLC-PS5's passthrough branch:
+ *   https://github.com/kevnb/VLC/blob/98da12cce6740b0f483beb101f49cd041493495d/src/passthrough.c
+ * One change: the carrier table uses positional initializers so this file
+ * also compiles as C++ (gl/build.sh compiles every source with clang++).
+ *
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 #include "passthrough.h"

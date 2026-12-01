@@ -3,8 +3,7 @@
  * console only carries the bitstream (IEC 61937 bursts, which FFmpeg's spdif
  * muxer packs: src/spdif_pack.cpp). This file holds the decisions, with no
  * console or player calls, so tools/tests/passthrough_test.c checks them on a
- * PC. Shared with VLC-PS5 (github.com/kevnb/VLC, branch hdmi-passthrough):
-
+ * PC:
  *
  *   - what the sink can decode, from the console's copy of its EDID;
  *   - which bitstream a file's codec goes out as (or none: decoded to PCM);
@@ -13,7 +12,12 @@
  *     since receivers get confused by back-to-back changes);
  *   - whether a block of bursts is early, due or too late to send.
  *
- * Console facts (FW 12.70) are from github.com/sainsaji/PS5-Audio-Passthrough-Research.
+ * Source: copied from VLC-PS5's passthrough branch (declarations unchanged;
+ * this comment adapted to this app):
+ *   https://github.com/kevnb/VLC/blob/98da12cce6740b0f483beb101f49cd041493495d/src/passthrough.h
+ * Console facts (FW 12.70: EDID layout, Ex/Sys modes, ports) are from
+ *   https://github.com/sainsaji/PS5-Audio-Passthrough-Research
+ *   (FINDINGS.md).
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  */

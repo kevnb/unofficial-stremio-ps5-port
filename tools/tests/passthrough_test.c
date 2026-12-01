@@ -1,6 +1,10 @@
 /*
  * Tests for src/passthrough.c, on a PC:
  *
+ * Source: copied from VLC-PS5's passthrough branch (only the paths in this
+ * comment changed):
+ *   https://github.com/kevnb/VLC/blob/98da12cce6740b0f483beb101f49cd041493495d/tests/passthrough_test.c
+ *
  *   cc -std=c11 -Wall -Wextra -Isrc tools/tests/passthrough_test.c src/passthrough.c -o /tmp/pt && /tmp/pt
  *
  * SPDX-License-Identifier: GPL-2.0-or-later

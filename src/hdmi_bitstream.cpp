@@ -1,4 +1,9 @@
-// HDMI passthrough, the console side (see hdmi_bitstream.h). Ported from VLC-PS5's platform_ps5.c.
+// HDMI passthrough, the console side (see hdmi_bitstream.h).
+//
+// Source: ported from VLC-PS5's platform_ps5.c (the "passthrough" section: bs_close_locked, bs_open_locked,
+// plat_bitstream_*), C to C++ with this app's dlog:
+//   https://github.com/kevnb/VLC/blob/98da12cce6740b0f483beb101f49cd041493495d/src/platform_ps5.c
+// Console calls and sequence: https://github.com/sainsaji/PS5-Audio-Passthrough-Research
 #include "hdmi_bitstream.h"
 
 #include <cstdint>

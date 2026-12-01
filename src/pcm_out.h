@@ -9,6 +9,10 @@
 // console's bitstream port for the audio system to decode (src/hdmi_bitstream.h). Same queue, same clock:
 // only the grain size, the byte rate and what plays while nothing is queued (null data, which keeps the receiver
 // locked on) differ.
+//
+// Source: the bitstream writer follows VLC-PS5's ps5aout.c Writer() (null data while nothing is due, zeros after
+// the last bursts of a grain, the HDMI mode left on at close):
+//   https://github.com/kevnb/VLC/blob/98da12cce6740b0f483beb101f49cd041493495d/ps5/modules/ps5aout.c
 #pragma once
 
 #include "passthrough.h"

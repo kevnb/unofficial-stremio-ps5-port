@@ -1,8 +1,13 @@
 // HDMI passthrough, the console side: what the TV or receiver decodes (its EDID), and switching the HDMI output
 // to a bitstream (Dolby / DTS, for the audio system to decode) and back to normal PCM output.
 //
-// Ported from VLC-PS5's platform_ps5.c (github.com/kevnb/VLC, branch hdmi-passthrough). The calls, their order and
-// the ports are from github.com/sainsaji/PS5-Audio-Passthrough-Research (verified on firmware 12.70).
+// Source: ported from VLC-PS5's passthrough branch, the "passthrough" section of platform_ps5.c (plat_bitstream_*)
+// and its declarations in platform.h:
+//   https://github.com/kevnb/VLC/blob/98da12cce6740b0f483beb101f49cd041493495d/src/platform_ps5.c
+//   https://github.com/kevnb/VLC/blob/98da12cce6740b0f483beb101f49cd041493495d/src/platform.h
+// The calls, their order, their arguments and the ports are from PS5-Audio-Passthrough-Research (FINDINGS.md,
+// verified on firmware 12.70):
+//   https://github.com/sainsaji/PS5-Audio-Passthrough-Research
 //
 // Sticky: hdmi_bitstream_start() with that bitstream already on keeps it as it is; hdmi_bitstream_stop() leaves the
 // HDMI mode on for the next file (receivers get confused by back-to-back changes); only hdmi_bitstream_reset() goes

@@ -7,6 +7,10 @@
 //
 // The output runs at exactly that rate (each burst is padded to its repetition period), so a byte count is a time.
 // TrueHD comes out in 20 ms MAT bursts of 24 frames, E-AC-3 in bursts of 6 blocks: a packet can give no bytes.
+//
+// Source: new for this app. VLC-PS5 lets VLC's own tospdif converter do this packing (see its ps5aout.c and
+// docs/adr/0001-ps5aout-replaces-amem.md); here FFmpeg's spdif muxer (libavformat/spdifenc.c) does the same job.
+//   https://github.com/kevnb/VLC/blob/98da12cce6740b0f483beb101f49cd041493495d/ps5/modules/ps5aout.c
 #pragma once
 
 #include <cstddef>

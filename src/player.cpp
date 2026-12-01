@@ -1063,6 +1063,8 @@ double Player::queued_audio_seconds() const {
 	return double(pcm_.queued_bytes()) / pcm_.bytes_per_sec();
 }
 
+// Passthrough. Source: the codec mapping and the 48 kHz rule follow VLC-PS5's ps5aout.c StartBitstream(), the
+// track's decision is src/passthrough.c's pt_kind_for() (both from https://github.com/kevnb/VLC/blob/98da12cce6740b0f483beb101f49cd041493495d/ps5/modules/ps5aout.c).
 pt_kind Player::passthrough_kind(int stream) {
 	if (!opts_.passthrough || !fmt_ || stream < 0 || stream >= int(fmt_->nb_streams)) return PT_NONE;
 	const AVCodecParameters* p = fmt_->streams[stream]->codecpar;
@@ -1139,6 +1141,8 @@ void Player::audio_thread() {
 		int r = aq_.get(&pkt, &s, 50);
 		if (abort_) break;
 		if (r == 0) continue;
+		// Passthrough (new for this app: VLC-PS5 gets its timing from VLC's clock, this player's clock is its audio
+		// queue, so the bursts are timed by their byte count at the carrier's rate).
 		// Another track: the output may have to change (to or from passthrough).
 		if (r == 1 && pkt->stream_index != out_stream) {
 			out_stream = pkt->stream_index;

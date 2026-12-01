@@ -43,7 +43,8 @@ double min_gap_seconds(hui::audio::Cue cue)
 
 // Passthrough leaves the HDMI output in its bitstream mode after a video (sticky: the next episode in the same
 // format starts without the receiver switching again), and that mutes these sounds. Once no video has played for
-// this long, normal output comes back. On a thread of its own: the switch takes most of a second.
+// this long, normal output comes back. On a thread of its own: the switch takes most of a second. (The sticky mode
+// is VLC-PS5's, github.com/kevnb/VLC branch hdmi-passthrough; the idle reset is new for this app's interface sounds.)
 const double kBitstreamIdleSeconds = 30.0;
 std::atomic<bool> bitstream_resetting{false};
 
