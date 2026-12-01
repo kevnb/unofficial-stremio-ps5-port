@@ -22,7 +22,7 @@ jobs:
           bash tools/tests/run_spdif_pack_test.sh
 
       - name: Build
-        run: ./build.sh
+        run: bash build.sh
 
       - uses: actions/upload-artifact@v4
         with:
