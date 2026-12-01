@@ -1,5 +1,5 @@
 // HDMI passthrough, the console side: what the TV or receiver decodes (its EDID), and switching the HDMI output
-// to a bitstream (Dolby / DTS, for the soundbar or receiver to decode) and back to normal PCM output.
+// to a bitstream (Dolby / DTS, for the audio system to decode) and back to normal PCM output.
 //
 // Ported from VLC-PS5's platform_ps5.c (github.com/kevnb/VLC, branch hdmi-passthrough). The calls, their order and
 // the ports are from github.com/sainsaji/PS5-Audio-Passthrough-Research (verified on firmware 12.70).

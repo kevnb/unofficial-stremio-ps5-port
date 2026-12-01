@@ -1,5 +1,5 @@
 /*
- * HDMI passthrough: the soundbar or receiver decodes Dolby and DTS, the
+ * HDMI passthrough: the audio system decodes Dolby and DTS, the
  * console only carries the bitstream (IEC 61937 bursts, which FFmpeg's spdif
  * muxer packs: src/spdif_pack.cpp). This file holds the decisions, with no
  * console or player calls, so tools/tests/passthrough_test.c checks them on a

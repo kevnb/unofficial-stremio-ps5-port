@@ -475,13 +475,13 @@ void Session::refresh_settings()
     set(kSubSize, Kind::value, "Subtitle size", size_label(prefs_.sub_size), "How large subtitles are drawn over the video.");
     set(kAudioLangs, Kind::value, "Audio languages", prefs_.audio_langs == "-" ? "File default" : prefs_.audio_langs,
         "Preferred audio track language, in order, for example \"eng\" or \"gre, eng\". Type - to use the file's own default track.");
-    set(kPassthrough, Kind::toggle, "Passthrough audio (soundbar decodes)", "",
-        "Dolby Digital, Dolby Digital Plus, TrueHD (Atmos included), DTS and DTS-HD go to your soundbar or receiver "
+    set(kPassthrough, Kind::toggle, "Passthrough audio (audio system decodes)", "",
+        "Dolby Digital, Dolby Digital Plus, TrueHD (Atmos included), DTS and DTS-HD go to your audio system "
         "untouched, for it to decode. Only formats it says it can decode; everything else plays as usual. Volume is "
-        "then your soundbar's. From the next video you start.",
+        "then your audio system's. From the next video you start.",
         prefs_.passthrough);
     set(kPassthroughDelay, Kind::value, "Passthrough delay", std::to_string(prefs_.passthrough_delay_ms) + " ms",
-        "With passthrough: the time your soundbar takes to decode. Raise it if voices come after lips.");
+        "With passthrough: the time your audio system takes to decode. Raise it if voices come after lips.");
     set(kAutoplay, Kind::toggle, "Play next episode automatically", "", "Start the next episode when one ends.",
         prefs_.autoplay_next);
     set(kUiSounds, Kind::toggle, "Interface sounds", "", "A soft sound when you move around, go back or switch page.", prefs_.ui_sounds);

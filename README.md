@@ -187,15 +187,15 @@ Fewer buffering stops:
 - **Updates inside the app**: it finds, downloads, verifies and installs new versions.
 - **One native app**: no launcher, no payload sender and no server needed.
 - **Passthrough audio** (testing): Dolby Digital, Dolby Digital Plus, TrueHD (Atmos included), DTS and DTS-HD go
-  to your soundbar or receiver untouched, for it to decode. See [Passthrough audio](#passthrough-audio).
+  to your audio system (AV receiver, soundbar, TV…) untouched, for it to decode. See [Passthrough audio](#passthrough-audio).
 
 ## Passthrough audio
 
 Normally the app decodes a video's sound and sends it to the TV as stereo PCM. That loses the surround channels,
-and Atmos with them. With **passthrough**, Dolby and DTS go over HDMI untouched, and your soundbar or receiver
-decodes them, Atmos included.
+and Atmos with them. With **passthrough**, Dolby and DTS go over HDMI untouched, and your audio system (AV receiver,
+soundbar, TV…) decodes them, Atmos included.
 
-**Turning it on:** Settings › **Passthrough audio (soundbar decodes)**. It takes effect from the next video you start.
+**Turning it on:** Settings › **Passthrough audio (audio system decodes)**. It takes effect from the next video you start.
 
 | The video's sound | Goes out as |
 |---|---|
@@ -203,18 +203,18 @@ decodes them, Atmos included.
 | Dolby Digital Plus (E-AC-3), Atmos included | Dolby Digital Plus |
 | Dolby TrueHD, Atmos included | Dolby TrueHD (MAT) |
 | DTS | DTS |
-| DTS-HD (HRA, MA) | DTS-HD, or its DTS core for a soundbar that only lists DTS |
+| DTS-HD (HRA, MA) | DTS-HD, or its DTS core for an audio system that only lists DTS |
 | Anything else (AAC, Opus, FLAC, MP3, DTS Express, 44.1 kHz audio…) | Decoded, as without passthrough |
 
-A format only goes out as passthrough if your soundbar or receiver says it can decode it: each time a video starts,
+A format only goes out as passthrough if your audio system says it can decode it: each time a video starts,
 the app asks the console for the sink's EDID (the formats an HDMI device lists). Anything it doesn't list is decoded,
-so a video never plays silent because of passthrough. With the PS5 in a TV and the soundbar on the TV's eARC port,
-the TV passes the soundbar's list on; a switch or dock in between may cut it down to its own.
+so a video never plays silent because of passthrough. With the PS5 in a TV and the audio system on the TV's eARC port,
+the TV passes the audio system's list on; a switch or dock in between may cut it down to its own.
 
-**While the soundbar decodes:**
+**While the audio system decodes:**
 
-- **Volume** is your soundbar's or receiver's (its remote, or the TV's through HDMI-CEC).
-- **Passthrough delay** (Settings, 0–500 ms) makes up for the time the soundbar takes to decode. Start at 0 and raise
+- **Volume** is your audio system's (its remote, or the TV's through HDMI-CEC).
+- **Passthrough delay** (Settings, 0–500 ms) makes up for the time the audio system takes to decode. Start at 0 and raise
   it if voices come after lips.
 - **The HDMI mode is sticky.** Receivers get confused by format changes in quick succession, so the console stays in
   the bitstream mode between videos of the same format (the next episode starts without a new handshake). It goes
@@ -243,7 +243,7 @@ before. The decisions (EDID parsing, which format goes out how, ports, when the 
 
 **If something's wrong,** look in the app's log for `passthrough: sink "…" lists …`: the formats the console sees.
 The CEA-861 coding types are 2 AC-3, 7 DTS, 10 E-AC-3, 11 DTS-HD and 12 TrueHD/MAT. If one is missing, the TV, a
-dock or the HDMI port isn't passing it on. If the soundbar shows the wrong format or stays silent after many format
+dock or the HDMI port isn't passing it on. If the audio system shows the wrong format or stays silent after many format
 changes, restart it (a known receiver-side behaviour).
 
 The console side follows [PS5-Audio-Passthrough-Research](https://github.com/sainsaji/PS5-Audio-Passthrough-Research),

@@ -1086,7 +1086,7 @@ pt_kind Player::passthrough_kind(int stream) {
 		dlog("player: passthrough: %s at %d Hz is decoded", avcodec_get_name(p->codec_id), p->sample_rate);
 		return PT_NONE;
 	}
-	// What the soundbar or receiver says it decodes, asked each time (it may have been switched since).
+	// What the audio system says it decodes, asked each time (it may have been switched since).
 	pt_sink sink;
 	if (!hdmi_bitstream_sink(&sink)) return PT_NONE;
 	pt_kind kind = pt_kind_for(codec, &sink);
@@ -1147,7 +1147,7 @@ void Player::audio_thread() {
 			pt_bytes = 0;
 		}
 		if (pcm_.kind() != PT_NONE) {
-			// Passthrough: no decoding, the packets are packed as they are for the soundbar to decode.
+			// Passthrough: no decoding, the packets are packed as they are for the audio system to decode.
 			if (r == -1) {
 				audio_drained_ = true;
 				delay_ms(10);
@@ -1304,7 +1304,7 @@ double Player::clock_locked() {
 		if (audio_end_pts_ < 0) return wall_base_pts_;
 		double latency = 1024.0 / kOutRate;
 		if (pcm_.kind() != PT_NONE) {
-			// The grain playing plus the one queued, and the soundbar's own decoding time.
+			// The grain playing plus the one queued, and the audio system's own decoding time.
 			const pt_carrier c = pt_carrier_for(pcm_.kind());
 			latency = 2.0 * c.grain_frames / c.rate +
 			          std::clamp(opts_.passthrough_delay_ms, 0, int(PT_DELAY_MAX_MS)) / 1000.0;

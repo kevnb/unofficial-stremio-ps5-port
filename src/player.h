@@ -48,10 +48,10 @@ public:
 		// A direct link (not the streaming server): a big file may be
 		// downloaded over several connections (netstream.h).
 		bool parallel = false;
-		// HDMI passthrough: Dolby and DTS go to the soundbar or receiver untouched, for it to decode, when it says
+		// HDMI passthrough: Dolby and DTS go to the audio system untouched, for it to decode, when it says
 		// it can (its EDID). Everything else is decoded as usual.
 		bool passthrough = false;
-		// The soundbar's own decoding time, made up for while it decodes (0..PT_DELAY_MAX_MS).
+		// The audio system's own decoding time, made up for while it decodes (0..PT_DELAY_MAX_MS).
 		int passthrough_delay_ms = 0;
 	};
 	enum class State { Idle, Opening, Playing, Ended, Failed };

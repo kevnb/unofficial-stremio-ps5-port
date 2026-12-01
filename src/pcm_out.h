@@ -6,7 +6,7 @@
 // clock, which is the audio queue, runs the same.
 //
 // Passthrough (open_bitstream): the queue holds IEC 61937 bursts instead (src/spdif_pack.h) and they go to the
-// console's bitstream port for the soundbar or receiver to decode (src/hdmi_bitstream.h). Same queue, same clock:
+// console's bitstream port for the audio system to decode (src/hdmi_bitstream.h). Same queue, same clock:
 // only the grain size, the byte rate and what plays while nothing is queued (null data, which keeps the receiver
 // locked on) differ.
 #pragma once
